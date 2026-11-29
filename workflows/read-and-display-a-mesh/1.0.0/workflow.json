@@ -3,7 +3,7 @@
   "version": 3,
   "nodes": [
     {
-      "id": "mesh-title",
+      "id": "mesh-title-interactive",
       "definition_id": "title-doc",
       "parameters": {
         "title": "Read and display a mesh"
@@ -14,7 +14,7 @@
       }
     },
     {
-      "id": "mesh-instructions",
+      "id": "mesh-instructions-interactive",
       "definition_id": "paragraph-doc",
       "parameters": {
         "text": "## Prepare and run\n\n1. Choose **Demos → Add demo files to temporary user files** to copy the bundled `FlowGraph.stl` into `/tmp/flowgraph-user-data`. Use temporary files, not a mounted local directory, for this example.\n2. Choose **View → Show All Node Details** to inspect the selected file and display options.\n3. Click **Run workflow** to load the STL mesh with **Read Mesh (Muscat)** and display it in the **3D View**. The execution backend must provide Muscat.\n\nTemporary user files are session data; add them again in a new session. To load your own mesh, make it available through **User Files** and update the **Select file** path."
@@ -36,7 +36,7 @@
       }
     },
     {
-      "id": "file-path",
+      "id": "file-path-interactive",
       "definition_id": "select-file",
       "parameters": {
         "path": "/tmp/flowgraph-user-data/FlowGraph.stl"
@@ -75,7 +75,7 @@
   "outputs": [],
   "edges": [
     {
-      "source_node": "file-path",
+      "source_node": "file-path-interactive",
       "source_port": "path",
       "target_node": "load-muscat",
       "target_port": "path"

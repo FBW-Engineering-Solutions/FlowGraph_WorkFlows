@@ -3,30 +3,14 @@
   "version": 3,
   "nodes": [
     {
-      "id": "input_path",
-      "definition_id": "set-string",
-      "parameters": {},
-      "position": {
-        "x": -94.41052232504025,
-        "y": -123.07482374968232
-      }
-    },
-    {
-      "id": "output_path",
-      "definition_id": "set-string",
-      "parameters": {},
-      "position": {
-        "x": -95.23102115003812,
-        "y": 41.91971799949171
-      }
-    },
-    {
       "id": "mesh_loader",
       "definition_id": "load-muscat",
-      "parameters": {},
+      "parameters": {
+        "timestep_to_read": 0
+      },
       "position": {
-        "x": 307.49606459853806,
-        "y": -129.4861319672114
+        "x": 504.21083750703093,
+        "y": -150.47940812740632
       }
     },
     {
@@ -34,8 +18,8 @@
       "definition_id": "write-muscat",
       "parameters": {},
       "position": {
-        "x": 659.429604227296,
-        "y": 37.52519675663745
+        "x": 1179.5889575966853,
+        "y": 37.52519675663744
       }
     },
     {
@@ -78,8 +62,50 @@
         "name": "out_filename"
       },
       "position": {
-        "x": -347.4928277846146,
-        "y": 74.76726215442469
+        "x": -349.5447384487936,
+        "y": 112.7276094417371
+      }
+    },
+    {
+      "id": "workspace-file-9",
+      "definition_id": "workspace-file",
+      "parameters": {
+        "file name": "FlowGraph.stl"
+      },
+      "position": {
+        "x": -112.86734448133925,
+        "y": -163.2048558679382
+      }
+    },
+    {
+      "id": "select-file-9",
+      "definition_id": "select-file",
+      "parameters": {
+        "path": "toto.xdmf"
+      },
+      "position": {
+        "x": -102.60779116044401,
+        "y": 88.15420049399543
+      }
+    },
+    {
+      "id": "workspace-file-9-copy",
+      "definition_id": "workspace-file",
+      "parameters": {
+        "file name": "FlowGraph.stl"
+      },
+      "position": {
+        "x": 597.6597018246231,
+        "y": 113.6229279701486
+      }
+    },
+    {
+      "id": "Output_File_Name",
+      "definition_id": "show-value",
+      "parameters": {},
+      "position": {
+        "x": 1162.8161763357991,
+        "y": 213.32075100891734
       }
     }
   ],
@@ -106,26 +132,38 @@
     {
       "source_node": "input",
       "source_port": "value",
-      "target_node": "input_path",
-      "target_port": "value"
+      "target_node": "workspace-file-9",
+      "target_port": "file name"
     },
     {
-      "source_node": "input_path",
-      "source_port": "value",
+      "source_node": "workspace-file-9",
+      "source_port": "path",
       "target_node": "mesh_loader",
       "target_port": "path"
     },
     {
       "source_node": "output",
       "source_port": "value",
-      "target_node": "output_path",
-      "target_port": "value"
+      "target_node": "select-file-9",
+      "target_port": "path"
     },
     {
-      "source_node": "output_path",
-      "source_port": "value",
+      "source_node": "select-file-9",
+      "source_port": "path",
+      "target_node": "workspace-file-9-copy",
+      "target_port": "file name"
+    },
+    {
+      "source_node": "workspace-file-9-copy",
+      "source_port": "path",
       "target_node": "mesh_writer",
       "target_port": "path"
+    },
+    {
+      "source_node": "workspace-file-9-copy",
+      "source_port": "path",
+      "target_node": "Output_File_Name",
+      "target_port": "value"
     }
   ]
 }

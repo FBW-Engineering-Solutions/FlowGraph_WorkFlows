@@ -3,14 +3,14 @@
   "version": 3,
   "nodes": [
     {
-      "id": "function-title",
+      "id": "function-title-interactive",
       "definition_id": "title-doc",
       "parameters": {
         "title": "User Function: rectangle area and perimeter"
       },
       "position": {
-        "x": 116.15639965109591,
-        "y": 9.373095341673352
+        "x": 421.26193802508396,
+        "y": -60.291553610762286
       }
     },
     {
@@ -20,8 +20,8 @@
         "text": "## Run and experiment\n\n1. Choose **View → Show All Node Details** to inspect the inputs and Python code.\n2. Click **Run workflow**. With width **3.0** and height **4.0**, the upper **Show Value** displays area **12.0**, and the lower one displays perimeter **14.0**.\n3. Change either input and run again. No files or additional packages are needed.\n\n## How the ports are defined\n\nThe User Function node runs Python code defining `Execute`. The typed arguments `width: float` and `height: float` create matching input ports. The return annotation `tuple[float, float]` creates `output1` (area) and `output2` (perimeter), in that order. Return a tuple with the same number and types of values as the annotation.\n\nEdit the code to try another calculation while keeping the signature and connections. Only run code you trust."
       },
       "position": {
-        "x": 40,
-        "y": 540
+        "x": 37.17527755367419,
+        "y": 542.8247224463257
       }
     },
     {
@@ -56,15 +56,13 @@
           "    perimeter = 2.0 * (width + height)",
           "    return (area, perimeter)",
           ""
-        ]
+        ],
+        "__user_input__width": 0,
+        "__user_input__height": 0
       },
       "position": {
-        "x": 650.63599458728,
-        "y": 226.4952638700947
-      },
-      "size": {
-        "width": 1000,
-        "height": 550
+        "x": 508.16776817624645,
+        "y": 201.39272342167425
       }
     },
     {
@@ -81,13 +79,63 @@
       "definition_id": "show-value",
       "parameters": {},
       "position": {
-        "x": 803.0346216280113,
-        "y": 91.98865193272995
+        "x": 1204.0073190520216,
+        "y": 272.17561150684406
+      }
+    },
+    {
+      "id": "workflow-input-8",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "input"
+      },
+      "position": {
+        "x": -302.86289694483025,
+        "y": 187.5848004069311
+      }
+    },
+    {
+      "id": "workflow-input-9",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "input-2"
+      },
+      "position": {
+        "x": -316.8984842076166,
+        "y": 357.5224563947419
+      }
+    },
+    {
+      "id": "workflow-output-10",
+      "definition_id": "workflow-output",
+      "parameters": {
+        "name": "perimeter output"
+      },
+      "position": {
+        "x": 1225.8500539043785,
+        "y": 464.28269234540795
       }
     }
   ],
-  "inputs": [],
-  "outputs": [],
+  "inputs": [
+    {
+      "name": "input",
+      "node_id": "workflow-input-8",
+      "node_port": "value"
+    },
+    {
+      "name": "input-2",
+      "node_id": "workflow-input-9",
+      "node_port": "value"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "perimeter output",
+      "node_id": "workflow-output-10",
+      "node_port": "value"
+    }
+  ],
   "edges": [
     {
       "source_node": "width",
@@ -112,6 +160,31 @@
       "source_port": "output2",
       "target_node": "perimeter",
       "target_port": "value"
+    },
+    {
+      "source_node": "workflow-input-8",
+      "source_port": "value",
+      "target_node": "width",
+      "target_port": "value"
+    },
+    {
+      "source_node": "workflow-input-9",
+      "source_port": "value",
+      "target_node": "height",
+      "target_port": "value"
+    },
+    {
+      "source_node": "rectangle",
+      "source_port": "output2",
+      "target_node": "workflow-output-10",
+      "target_port": "value"
     }
+  ],
+  "guided_input_order": [
+    {
+      "document": "function-title-interactive"
+    },
+    "input",
+    "input-2"
   ]
 }

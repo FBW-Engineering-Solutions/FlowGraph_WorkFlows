@@ -46,7 +46,7 @@
     },
     {
       "id": "select-uploaded-image",
-      "definition_id": "select-server-file",
+      "definition_id": "workspace-file",
       "parameters": {
         "file name": "/tmp/flowgraph-user-data/ColorCardboard.jpg"
       },
@@ -99,7 +99,7 @@
       "id": "files-instructions-copy",
       "definition_id": "paragraph-doc",
       "parameters": {
-        "text": "**Select file** returns the configured path to `SpherePoints.csv`. **Select uploaded file** uses `ColorCardboard.jpg` from User Files. Both output a path as text; they do not read the file contents. Connect their output to a compatible reader when you want to load data. You can upload your own files through User Files and select their paths instead.\n"
+        "text": "**Select file** returns the configured path to `SpherePoints.csv`. **Workspace File** uses `ColorCardboard.jpg` from User Files. Both output a path as text; they do not read the file contents. Connect their output to a compatible reader when you want to load data. You can upload your own files through User Files and select their paths instead.\n"
       },
       "position": {
         "x": -328,

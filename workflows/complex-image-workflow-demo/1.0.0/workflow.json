@@ -17,7 +17,7 @@
       "id": "image-instructions",
       "definition_id": "paragraph-doc",
       "parameters": {
-        "text": "## Setup and run\n1. Choose **Demos → Add demo files to temporary user files**. Use the temporary folder, not a mounted directory.\n2. Click **Run workflow**. The input is the bundled ColorCardboard.jpg; no upload or external download is needed.\n3. Compare the color, grayscale, and rotated previews, then inspect the five metric values.\n4. Refresh User files and download Cardboard-color.png, Cardboard-gray.png, and Cardboard-rotated.png. Running again overwrites these generated files, not the original JPG.\n\nThis example uses existing Pillow and NumPy nodes; it does not require Fiji or ImageJ."
+        "text": "## Setup and run\n1. Choose **Demos → Add demo files to temporary user files**. Use the temporary folder, not a mounted directory.\n2. Click **Run workflow**. The input is the bundled ColorCardboard.jpg; no upload or external download is needed.\n3. Compare the color, grayscale, and rotated previews, then inspect the five metric values.\n4. Refresh **User Files** and download `output-cardboard-color.png`, `Grey_file_output.png`, and `Cardboard-rotated.png`. Running again overwrites these generated files, not the original JPG.\n\nThis example uses existing Pillow and NumPy nodes; it does not require Fiji or ImageJ."
       },
       "position": {
         "x": 1185.9393119231493,
@@ -53,8 +53,8 @@
         "text": "## 3. Inspect image fluency\nThe grayscale crop also feeds Image Fluency Metrics. The five Show Value nodes display contrast, compression complexity, self-similarity, vertical symmetry, and horizontal symmetry (top to bottom). These are descriptive image measurements, not an overall quality score. Change the crop or source file and rerun to explore the differences."
       },
       "position": {
-        "x": 2205.7510281979817,
-        "y": -415.2122688760616
+        "x": 2845.2365908334423,
+        "y": -468.6230269291362
       }
     },
     {
@@ -64,8 +64,8 @@
         "path": "/tmp/flowgraph-user-data/ColorCardboard.jpg"
       },
       "position": {
-        "x": 588.7339595944517,
-        "y": -78.67811913952693
+        "x": 510.6390236855932,
+        "y": -86.29713727697654
       }
     },
     {
@@ -112,8 +112,8 @@
         "mode": "L"
       },
       "position": {
-        "x": 1213.338533718262,
-        "y": -10.78010605912744
+        "x": 1206.12086371109,
+        "y": 5.098767956651471
       }
     },
     {
@@ -124,8 +124,8 @@
         "expand": true
       },
       "position": {
-        "x": 1918.0473198008242,
-        "y": 506.7451537273082
+        "x": 1921.926454727159,
+        "y": 475.76305604865405
       }
     },
     {
@@ -142,8 +142,8 @@
       "definition_id": "local-view",
       "parameters": {},
       "position": {
-        "x": 1911.9202872979108,
-        "y": 754.5846872661164
+        "x": 1932.129763317993,
+        "y": 760.3588232718541
       }
     },
     {
@@ -159,11 +159,11 @@
       "id": "export-color",
       "definition_id": "write-image",
       "parameters": {
-        "filename": "/tmp/flowgraph-user-data/Cardboard-color.png"
+        "filename": "/tmp/flowgraph-user-data/output-cardboard-color.png"
       },
       "position": {
-        "x": 1262.4824373632596,
-        "y": 237.4663355346056
+        "x": 1224.6730027782144,
+        "y": 259.23540393205576
       }
     },
     {
@@ -173,8 +173,8 @@
         "filename": "/tmp/flowgraph-user-data/Cardboard-gray.png"
       },
       "position": {
-        "x": 1898.037403266207,
-        "y": -111.49483734551428
+        "x": 2531.7488298959306,
+        "y": 1197.7905019555303
       }
     },
     {
@@ -184,8 +184,8 @@
         "filename": "/tmp/flowgraph-user-data/Cardboard-rotated.png"
       },
       "position": {
-        "x": 2917.221325437067,
-        "y": 749.7567660190434
+        "x": 2861.0201026758496,
+        "y": 609.1437286965553
       }
     },
     {
@@ -206,8 +206,8 @@
       "definition_id": "show-value",
       "parameters": {},
       "position": {
-        "x": 2872.8914129270192,
-        "y": -13.215810005799138
+        "x": 2884.4987088568296,
+        "y": -122.65602877258155
       }
     },
     {
@@ -215,8 +215,8 @@
       "definition_id": "show-value",
       "parameters": {},
       "position": {
-        "x": 2876.401936513803,
-        "y": 129.33860506851062
+        "x": 2874.7437513809728,
+        "y": 31.50568223153845
       }
     },
     {
@@ -224,8 +224,8 @@
       "definition_id": "show-value",
       "parameters": {},
       "position": {
-        "x": 2875.231761984875,
-        "y": 269.5526710849647
+        "x": 2866.9408363207253,
+        "y": 183.32704417780275
       }
     },
     {
@@ -233,8 +233,8 @@
       "definition_id": "show-value",
       "parameters": {},
       "position": {
-        "x": 2875.231761984875,
-        "y": 409.76673710141864
+        "x": 2871.9153917192148,
+        "y": 328.51566559274687
       }
     },
     {
@@ -242,12 +242,83 @@
       "definition_id": "show-value",
       "parameters": {},
       "position": {
-        "x": 2874.061587455947,
-        "y": 545.3001050021614
+        "x": 2857.4797361276464,
+        "y": 478.97269968896
+      }
+    },
+    {
+      "id": "workflow-input-24",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "Angle"
+      },
+      "position": {
+        "x": 1569.108575847697,
+        "y": 493.2531617129858
+      }
+    },
+    {
+      "id": "workspace-file-25",
+      "definition_id": "workspace-file",
+      "parameters": {
+        "file name": ""
+      },
+      "position": {
+        "x": 2153.8768444042653,
+        "y": 1188.43512955003
+      }
+    },
+    {
+      "id": "workflow-input-27",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "Grey_output_filename"
+      },
+      "position": {
+        "x": 1467.9933264788635,
+        "y": 1250.497428694492
+      }
+    },
+    {
+      "id": "set-string-28",
+      "definition_id": "set-string",
+      "parameters": {
+        "value": "Grey_file_output.png"
+      },
+      "position": {
+        "x": 1787.2830404944698,
+        "y": 1209.9906606944676
+      }
+    },
+    {
+      "id": "workflow-input-27-copy",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "Input_File"
+      },
+      "position": {
+        "x": 604.1400229040823,
+        "y": -229.6130987846426
       }
     }
   ],
-  "inputs": [],
+  "inputs": [
+    {
+      "name": "Angle",
+      "node_id": "workflow-input-24",
+      "node_port": "value"
+    },
+    {
+      "name": "Grey_output_filename",
+      "node_id": "workflow-input-27",
+      "node_port": "value"
+    },
+    {
+      "name": "Input_File",
+      "node_id": "workflow-input-27-copy",
+      "node_port": "value"
+    }
+  ],
   "outputs": [],
   "edges": [
     {
@@ -351,6 +422,41 @@
       "source_port": "symmetry_horizontal",
       "target_node": "metric-horizontal-symmetry",
       "target_port": "value"
+    },
+    {
+      "source_node": "workflow-input-24",
+      "source_port": "value",
+      "target_node": "rotate-gray",
+      "target_port": "angle"
+    },
+    {
+      "source_node": "workspace-file-25",
+      "source_port": "path",
+      "target_node": "export-gray",
+      "target_port": "filename"
+    },
+    {
+      "source_node": "workflow-input-27",
+      "source_port": "value",
+      "target_node": "set-string-28",
+      "target_port": "value"
+    },
+    {
+      "source_node": "set-string-28",
+      "source_port": "value",
+      "target_node": "workspace-file-25",
+      "target_port": "file name"
+    },
+    {
+      "source_node": "workflow-input-27-copy",
+      "source_port": "value",
+      "target_node": "source-file",
+      "target_port": "path"
     }
+  ],
+  "guided_input_order": [
+    "Input_File",
+    "Angle",
+    "Grey_output_filename"
   ]
 }

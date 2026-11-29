@@ -246,8 +246,8 @@
         "include_pattern": "\\.jpg"
       },
       "position": {
-        "x": -18.355699580845055,
-        "y": -626.6559004260448
+        "x": -99.08783654212363,
+        "y": -546.3868327359863
       }
     },
     {
@@ -293,7 +293,7 @@
       }
     },
     {
-      "id": "paragraph-doc-7",
+      "id": "paragraph-doc-7-interactive",
       "definition_id": "paragraph-doc",
       "parameters": {
         "text": "# Read Directory Files\n\n**Before running this demo**, choose **Demos → Add demo files to temporary user files** to load the bundled sample images into `/tmp/flowgraph-user-data`. Then click **Run workflow**. Temporary user files are session data, so add the demo files again in each new session.\n\nThis Node is used to read all files in a directory.\n\nYou can open the Box to specify include and exclude patterns.\n\nThe path is preconfigured to use local files. Select, drop, or mount a directory so the editor can access the files.\n"
@@ -366,9 +366,37 @@
         "x": 2555.6137643557568,
         "y": 48.95027539105145
       }
+    },
+    {
+      "id": "workspace-folder-interactive",
+      "definition_id": "workspace-folder",
+      "parameters": {
+        "folder": "."
+      },
+      "position": {
+        "x": -761.5229769553595,
+        "y": -661.4716368036519
+      }
+    },
+    {
+      "id": "workflow-input-15",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "Include_pattern"
+      },
+      "position": {
+        "x": -552.7915524663838,
+        "y": -398.1010528336547
+      }
     }
   ],
-  "inputs": [],
+  "inputs": [
+    {
+      "name": "Include_pattern",
+      "node_id": "workflow-input-15",
+      "node_port": "value"
+    }
+  ],
   "outputs": [],
   "edges": [
     {
@@ -424,6 +452,24 @@
       "source_port": "Self-Similarity",
       "target_node": "aggregate-lists-to-table-4",
       "target_port": "column_5"
+    },
+    {
+      "source_node": "workspace-folder-interactive",
+      "source_port": "path",
+      "target_node": "read-files_names",
+      "target_port": "path"
+    },
+    {
+      "source_node": "workflow-input-15",
+      "source_port": "value",
+      "target_node": "read-files_names",
+      "target_port": "include_pattern"
     }
+  ],
+  "guided_input_order": [
+    {
+      "document": "paragraph-doc-7-interactive"
+    },
+    "Include_pattern"
   ]
 }

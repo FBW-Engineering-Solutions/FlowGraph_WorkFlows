@@ -3,45 +3,359 @@
   "version": 3,
   "nodes": [
     {
-      "id": "my_change_extention",
+      "id": "convert-mesh-file-format-1",
       "definition_id": "convert-mesh-file-format",
       "parameters": {
-        "input_filename": "/tmp/flowgraph-user-data/",
-        "output_filename": "/tmp/flowgraph-user-data/",
+        "input_filename": "",
+        "output_filename": "",
         "reader": "auto",
         "writer": "auto",
-        "timestep_to_read": "all",
+        "timestep_to_read": "last",
         "binary": true
       },
       "position": {
-        "x": 342,
-        "y": 305
+        "x": 1078.6233178154482,
+        "y": 414.10551876580496
       }
     },
     {
-      "id": "title-doc-2",
+      "id": "workflow-input",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "Input_File_Name"
+      },
+      "position": {
+        "x": 83.91189440324439,
+        "y": 247.10768965011005
+      }
+    },
+    {
+      "id": "workflow-input-3",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "Output_File_Name"
+      },
+      "position": {
+        "x": 83.231086345676,
+        "y": 462.35137481605153
+      }
+    },
+    {
+      "id": "workspace-file-4",
+      "definition_id": "workspace-file",
+      "parameters": {
+        "file name": "FlowGraph.xdmf"
+      },
+      "position": {
+        "x": 344.2447870580718,
+        "y": 157.60500596857264
+      }
+    },
+    {
+      "id": "workspace-file-4-2",
+      "definition_id": "workspace-file",
+      "parameters": {
+        "file name": ""
+      },
+      "position": {
+        "x": 343.98553214286767,
+        "y": 562.1570239320998
+      }
+    },
+    {
+      "id": "workflow-input-6",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "binary"
+      },
+      "position": {
+        "x": 77.86476453362582,
+        "y": 1143.8993363336385
+      }
+    },
+    {
+      "id": "workflow-input-2",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "Reader"
+      },
+      "position": {
+        "x": 84.16534569749098,
+        "y": 780.0507827097839
+      }
+    },
+    {
+      "id": "workflow-input-6-3",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "Writer"
+      },
+      "position": {
+        "x": 84.88697783107341,
+        "y": 905.8677213514693
+      }
+    },
+    {
+      "id": "workflow-input-6-4",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "Timestep_To_Read"
+      },
+      "position": {
+        "x": 82.281729679232,
+        "y": 1028.1771566784228
+      }
+    },
+    {
+      "id": "set-string-10",
+      "definition_id": "set-string",
+      "parameters": {
+        "value": "toto.xdmf"
+      },
+      "position": {
+        "x": 339.5982905400148,
+        "y": 378.4446172637772
+      }
+    },
+    {
+      "id": "load-muscat-11",
+      "definition_id": "load-muscat",
+      "parameters": {
+        "path": "",
+        "timestep_to_read": -1
+      },
+      "position": {
+        "x": 1081.7453948772516,
+        "y": 159.43312088115928
+      }
+    },
+    {
+      "id": "Input_file_last_time_step",
+      "definition_id": "mesh-sink",
+      "parameters": {
+        "color_field": "[\"fields\",\"RU2\"]",
+        "show_representation": true,
+        "show_axis_grid": false
+      },
+      "position": {
+        "x": 1713.2509407863388,
+        "y": 77.2039841663167
+      }
+    },
+    {
+      "id": "output_file",
+      "definition_id": "mesh-sink",
+      "parameters": {
+        "color_field": "[\"cell_fields\",\"flowgraph_element_id\"]",
+        "show_representation": true,
+        "show_axis_grid": false
+      },
+      "position": {
+        "x": 1712.9008199659497,
+        "y": 984.6464439951641
+      }
+    },
+    {
+      "id": "load-muscat-14",
+      "definition_id": "load-muscat",
+      "parameters": {
+        "path": "",
+        "timestep_to_read": "all"
+      },
+      "position": {
+        "x": 1709.7263125190784,
+        "y": 729.1361924797337
+      }
+    },
+    {
+      "id": "output_file_timestep_visualisation_interactive",
+      "definition_id": "extract-vector-value",
+      "parameters": {
+        "index": 0
+      },
+      "position": {
+        "x": 1093.1959395344752,
+        "y": 1137.8443638737788
+      }
+    },
+    {
+      "id": "load-muscat-11-2",
+      "definition_id": "load-muscat",
+      "parameters": {
+        "path": "",
+        "timestep_to_read": "first"
+      },
+      "position": {
+        "x": 1083.438284108782,
+        "y": 848.9404793974284
+      }
+    },
+    {
+      "id": "paragraph-doc-interactive",
+      "definition_id": "paragraph-doc",
+      "parameters": {
+        "text": "## Prepare and run\n\n1. Choose **Demos → Add demo files to temporary user files** to load `FlowGraph.xdmf` and its companion `FlowGraph.h5`. Keep both files together.\n2. In **Execution Mode**, review the inputs. The default input is `FlowGraph.xdmf` and the default output is `toto.xdmf`. The reader and writer default to **Auto**, timestep selection to **Last time step**, and binary output is enabled where supported.\n3. Run the workflow, compare the input and output mesh previews, then refresh **User Files** to find the converted file and any companion files.\n\nThe bundled mesh has one snapshot. To try timestep selection, upload a mesh with multiple timesteps and any companion files, then select it as the input. To preserve multiple timesteps, choose **All time steps** and an output format that supports them.\n\n> **Note:** Use a different output filename from the input to avoid overwriting the source. Rerunning can overwrite existing outputs."
+      },
+      "position": {
+        "x": -352.06476973889494,
+        "y": 632.5161632295105
+      }
+    },
+    {
+      "id": "title-doc-interactive",
       "definition_id": "title-doc",
       "parameters": {
         "title": "Multi-timestep mesh file format converter"
       },
       "position": {
-        "x": 143,
-        "y": 176
-      }
-    },
-    {
-      "id": "paragraph-doc-3",
-      "definition_id": "paragraph-doc",
-      "parameters": {
-        "text": "# ← 1) Make your input files available to the workflow using the User Files panel\n\n# 2) Click the chevron **v** to open the node's options\n\n# Inputs\n\n- Input filename\n- Output filename\n- Reader to use\n- Writer to use\n- Timestep to read\n\n# 3) Run the FlowGraph workflow by clicking **Run workflow** in the top-right corner"
-      },
-      "position": {
-        "x": -12,
-        "y": 305
+        "x": 511.02559789053805,
+        "y": -38.74676252252413
       }
     }
   ],
-  "inputs": [],
+  "inputs": [
+    {
+      "name": "Input_File_Name",
+      "node_id": "workflow-input",
+      "node_port": "value"
+    },
+    {
+      "name": "Output_File_Name",
+      "node_id": "workflow-input-3",
+      "node_port": "value"
+    },
+    {
+      "name": "binary",
+      "node_id": "workflow-input-6",
+      "node_port": "value"
+    },
+    {
+      "name": "Reader",
+      "node_id": "workflow-input-2",
+      "node_port": "value"
+    },
+    {
+      "name": "Writer",
+      "node_id": "workflow-input-6-3",
+      "node_port": "value"
+    },
+    {
+      "name": "Timestep_To_Read",
+      "node_id": "workflow-input-6-4",
+      "node_port": "value"
+    }
+  ],
   "outputs": [],
-  "edges": []
+  "edges": [
+    {
+      "source_node": "workflow-input",
+      "source_port": "value",
+      "target_node": "workspace-file-4",
+      "target_port": "file name"
+    },
+    {
+      "source_node": "workspace-file-4",
+      "source_port": "path",
+      "target_node": "convert-mesh-file-format-1",
+      "target_port": "input_filename"
+    },
+    {
+      "source_node": "workspace-file-4-2",
+      "source_port": "path",
+      "target_node": "convert-mesh-file-format-1",
+      "target_port": "output_filename"
+    },
+    {
+      "source_node": "workflow-input-6",
+      "source_port": "value",
+      "target_node": "convert-mesh-file-format-1",
+      "target_port": "binary"
+    },
+    {
+      "source_node": "workflow-input-2",
+      "source_port": "value",
+      "target_node": "convert-mesh-file-format-1",
+      "target_port": "reader"
+    },
+    {
+      "source_node": "workflow-input-6-3",
+      "source_port": "value",
+      "target_node": "convert-mesh-file-format-1",
+      "target_port": "writer"
+    },
+    {
+      "source_node": "workflow-input-6-4",
+      "source_port": "value",
+      "target_node": "convert-mesh-file-format-1",
+      "target_port": "timestep_to_read"
+    },
+    {
+      "source_node": "workflow-input-3",
+      "source_port": "value",
+      "target_node": "set-string-10",
+      "target_port": "value"
+    },
+    {
+      "source_node": "set-string-10",
+      "source_port": "value",
+      "target_node": "workspace-file-4-2",
+      "target_port": "file name"
+    },
+    {
+      "source_node": "workspace-file-4",
+      "source_port": "path",
+      "target_node": "load-muscat-11",
+      "target_port": "path"
+    },
+    {
+      "source_node": "load-muscat-11",
+      "source_port": "mesh",
+      "target_node": "Input_file_last_time_step",
+      "target_port": "mesh"
+    },
+    {
+      "source_node": "load-muscat-14",
+      "source_port": "mesh",
+      "target_node": "output_file",
+      "target_port": "mesh"
+    },
+    {
+      "source_node": "convert-mesh-file-format-1",
+      "source_port": "converted_filename",
+      "target_node": "load-muscat-14",
+      "target_port": "path"
+    },
+    {
+      "source_node": "load-muscat-11-2",
+      "source_port": "available_timesteps",
+      "target_node": "output_file_timestep_visualisation_interactive",
+      "target_port": "vector"
+    },
+    {
+      "source_node": "convert-mesh-file-format-1",
+      "source_port": "converted_filename",
+      "target_node": "load-muscat-11-2",
+      "target_port": "path"
+    },
+    {
+      "source_node": "output_file_timestep_visualisation_interactive",
+      "source_port": "index",
+      "target_node": "load-muscat-14",
+      "target_port": "timestep_to_read"
+    }
+  ],
+  "guided_input_order": [
+    {
+      "document": "title-doc-interactive"
+    },
+    {
+      "document": "paragraph-doc-interactive"
+    },
+    "Input_File_Name",
+    "Timestep_To_Read",
+    "Reader",
+    "Output_File_Name",
+    "Writer",
+    "binary"
+  ]
 }
