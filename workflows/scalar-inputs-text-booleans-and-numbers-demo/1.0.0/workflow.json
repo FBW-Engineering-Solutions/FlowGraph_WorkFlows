@@ -36,7 +36,7 @@
       }
     },
     {
-      "id": "set-string-5",
+      "id": "set-string-interactive",
       "definition_id": "set-string",
       "parameters": {
         "value": "Label Text"
@@ -56,12 +56,12 @@
       }
     },
     {
-      "id": "int-slider-9",
+      "id": "int-slider-9-interactive",
       "definition_id": "int-slider",
       "parameters": {
         "min": 0,
         "max": 42,
-        "value": 19
+        "value": 13
       },
       "position": {
         "x": 29,
@@ -80,7 +80,7 @@
       }
     },
     {
-      "id": "set-boolean-10",
+      "id": "set -boolean-10-interactive",
       "definition_id": "set-boolean",
       "parameters": {
         "value": true
@@ -91,7 +91,7 @@
       }
     },
     {
-      "id": "paragraph-doc-10",
+      "id": "paragraph-doc-interactive",
       "definition_id": "paragraph-doc",
       "parameters": {
         "text": "# Demo showing how to define inputs using scalar values\n"
@@ -100,10 +100,60 @@
         "x": 627,
         "y": -165
       }
+    },
+    {
+      "id": "workflow-input-10",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "Float Input"
+      },
+      "position": {
+        "x": -230.86308236296196,
+        "y": 319.38099418923565
+      }
+    },
+    {
+      "id": "workflow-input-12",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "Text_Input"
+      },
+      "position": {
+        "x": -232.14914625239246,
+        "y": 4.251389996083674
+      }
+    },
+    {
+      "id": "workflow-output-12",
+      "definition_id": "workflow-output",
+      "parameters": {
+        "name": "my-vector"
+      },
+      "position": {
+        "x": 1243.6686689617613,
+        "y": 525.6090064880719
+      }
     }
   ],
-  "inputs": [],
-  "outputs": [],
+  "inputs": [
+    {
+      "name": "Float Input",
+      "node_id": "workflow-input-10",
+      "node_port": "value"
+    },
+    {
+      "name": "Text_Input",
+      "node_id": "workflow-input-12",
+      "node_port": "value"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "my-vector",
+      "node_id": "workflow-output-12",
+      "node_port": "value"
+    }
+  ],
   "edges": [
     {
       "source_node": "set-float-1",
@@ -118,22 +168,47 @@
       "target_port": "value"
     },
     {
-      "source_node": "set-string-5",
+      "source_node": "set-string-interactive",
       "source_port": "value",
       "target_node": "show-value-4",
       "target_port": "value"
     },
     {
-      "source_node": "int-slider-9",
+      "source_node": "int-slider-9-interactive",
       "source_port": "value",
       "target_node": "set-vec3d-2",
       "target_port": "z"
     },
     {
-      "source_node": "set-boolean-10",
+      "source_node": "set -boolean-10-interactive",
       "source_port": "value",
       "target_node": "set-vec3d-2",
       "target_port": "x"
+    },
+    {
+      "source_node": "workflow-input-10",
+      "source_port": "value",
+      "target_node": "set-float-1",
+      "target_port": "value"
+    },
+    {
+      "source_node": "workflow-input-12",
+      "source_port": "value",
+      "target_node": "set-string-interactive",
+      "target_port": "value"
+    },
+    {
+      "source_node": "set-vec3d-2",
+      "source_port": "value",
+      "target_node": "workflow-output-12",
+      "target_port": "value"
     }
+  ],
+  "guided_input_order": [
+    {
+      "document": "paragraph-doc-interactive"
+    },
+    "Float Input",
+    "Text_Input"
   ]
 }

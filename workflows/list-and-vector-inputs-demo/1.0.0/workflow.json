@@ -3,14 +3,14 @@
   "version": 3,
   "nodes": [
     {
-      "id": "paragraph-doc-1",
+      "id": "paragraph-doc-interactive",
       "definition_id": "paragraph-doc",
       "parameters": {
         "text": "# List, array, and vector inputs\n\nLists contain a variable number of values of one type: text or integers. The 1D Array Input accepts numeric values and outputs a one-dimensional NumPy array of floats. Vectors have fixed components: X and Y for 2D, plus Z for 3D.\n\nEdit the input values, then run the workflow to see each result in its connected Show Value node.\n\nThe left column demonstrates two lists and a 1D array; the right column demonstrates vectors. All connections are direct and require no conversion."
       },
       "position": {
-        "x": 900.0907644172117,
-        "y": -305.26642256651405
+        "x": 1094.3671030111925,
+        "y": -294.5242005813377
       }
     },
     {
@@ -24,8 +24,8 @@
         ]
       },
       "position": {
-        "x": 0,
-        "y": 40
+        "x": 109.2285997803665,
+        "y": 60.947950642810014
       }
     },
     {
@@ -33,8 +33,8 @@
       "definition_id": "show-value",
       "parameters": {},
       "position": {
-        "x": 576.3320503327611,
-        "y": 42.84167794316646
+        "x": 708.2400471300916,
+        "y": 51.31596022664641
       }
     },
     {
@@ -50,8 +50,8 @@
         ]
       },
       "position": {
-        "x": 0,
-        "y": 320
+        "x": 109.2285997803665,
+        "y": 340.94795064281
       }
     },
     {
@@ -59,24 +59,19 @@
       "definition_id": "show-value",
       "parameters": {},
       "position": {
-        "x": 573.9648173207036,
-        "y": 320.94722598105545
+        "x": 726.2842714333012,
+        "y": 343.0291464747136
       }
     },
     {
       "id": "float-list",
       "definition_id": "set-array-1d",
       "parameters": {
-        "value": [
-          -1.5,
-          0,
-          2.5,
-          3.75
-        ]
+        "value": "[-1.5,0,2.5,3.75]"
       },
       "position": {
-        "x": 0,
-        "y": 600
+        "x": 90.36534011220522,
+        "y": 577.8319285441555
       }
     },
     {
@@ -84,8 +79,8 @@
       "definition_id": "show-value",
       "parameters": {},
       "position": {
-        "x": 573.9648173207036,
-        "y": 600.9472259810555
+        "x": 722.8823618807567,
+        "y": 612.8234178170799
       }
     },
     {
@@ -96,8 +91,8 @@
         "y": -2.5
       },
       "position": {
-        "x": 902.7051709600952,
-        "y": 42.81837195812081
+        "x": 1064.5005472934622,
+        "y": 49.49504291066759
       }
     },
     {
@@ -105,8 +100,8 @@
       "definition_id": "show-value",
       "parameters": {},
       "position": {
-        "x": 1529.0933694181329,
-        "y": 41.89445196211091
+        "x": 1638.3219691984993,
+        "y": 62.84240260492092
       }
     },
     {
@@ -117,8 +112,8 @@
         "y": 4
       },
       "position": {
-        "x": 897.2182520654873,
-        "y": 319.00183362807667
+        "x": 1071.4263135624217,
+        "y": 322.4838584960872
       }
     },
     {
@@ -126,21 +121,21 @@
       "definition_id": "show-value",
       "parameters": {},
       "position": {
-        "x": 1529.0933694181329,
-        "y": 321.8944519621109
+        "x": 1638.3219691984993,
+        "y": 342.8424026049209
       }
     },
     {
       "id": "vector-3d",
       "definition_id": "set-vec3d",
       "parameters": {
-        "x": 1,
+        "x": 1.5,
         "y": 2,
         "z": 3
       },
       "position": {
-        "x": 889.769959404601,
-        "y": 599.0527740189445
+        "x": 1080.9405358271817,
+        "y": 594.3148129085596
       }
     },
     {
@@ -148,8 +143,8 @@
       "definition_id": "show-value",
       "parameters": {},
       "position": {
-        "x": 1529.0933694181329,
-        "y": 601.8944519621109
+        "x": 1638.3219691984993,
+        "y": 622.8424026049208
       }
     },
     {
@@ -159,12 +154,77 @@
         "text": "Use the **View** -> **Show All Node Details** to expand the parameters of all the nodes in the workflow"
       },
       "position": {
-        "x": 23.369614461575054,
-        "y": -257.14461837894555
+        "x": 132.5982142419416,
+        "y": -236.19666773613554
+      }
+    },
+    {
+      "id": "workflow-input-15",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "input_text_list"
+      },
+      "position": {
+        "x": -234.99501971180098,
+        "y": 94.987256802823
+      }
+    },
+    {
+      "id": "workflow-input-17",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "input_int_list"
+      },
+      "position": {
+        "x": -176.2207474130646,
+        "y": 349.1923831150007
+      }
+    },
+    {
+      "id": "workflow-input-19",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "float_scalar"
+      },
+      "position": {
+        "x": 761.8500323288984,
+        "y": 224.35886862959472
+      }
+    },
+    {
+      "id": "workflow-input-18",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "input_float_list"
+      },
+      "position": {
+        "x": -215.11878452017584,
+        "y": 647.7882619528443
       }
     }
   ],
-  "inputs": [],
+  "inputs": [
+    {
+      "name": "input_text_list",
+      "node_id": "workflow-input-15",
+      "node_port": "value"
+    },
+    {
+      "name": "input_int_list",
+      "node_id": "workflow-input-17",
+      "node_port": "value"
+    },
+    {
+      "name": "float_scalar",
+      "node_id": "workflow-input-19",
+      "node_port": "value"
+    },
+    {
+      "name": "input_float_list",
+      "node_id": "workflow-input-18",
+      "node_port": "value"
+    }
+  ],
   "outputs": [],
   "edges": [
     {
@@ -202,6 +262,45 @@
       "source_port": "value",
       "target_node": "show-vector-3d",
       "target_port": "value"
+    },
+    {
+      "source_node": "workflow-input-15",
+      "source_port": "value",
+      "target_node": "string-list",
+      "target_port": "value"
+    },
+    {
+      "source_node": "workflow-input-17",
+      "source_port": "value",
+      "target_node": "integer-list",
+      "target_port": "value"
+    },
+    {
+      "source_node": "workflow-input-19",
+      "source_port": "value",
+      "target_node": "vector-3d",
+      "target_port": "x"
+    },
+    {
+      "source_node": "workflow-input-19",
+      "source_port": "value",
+      "target_node": "vector-2d",
+      "target_port": "x"
+    },
+    {
+      "source_node": "workflow-input-18",
+      "source_port": "value",
+      "target_node": "float-list",
+      "target_port": "value"
     }
+  ],
+  "guided_input_order": [
+    "input_text_list",
+    "input_int_list",
+    "input_float_list",
+    {
+      "document": "paragraph-doc-interactive"
+    },
+    "float_scalar"
   ]
 }
