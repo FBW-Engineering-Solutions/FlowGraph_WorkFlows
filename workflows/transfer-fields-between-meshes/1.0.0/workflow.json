@@ -1,0 +1,318 @@
+{
+  "format": "flowgraph-workflow",
+  "version": 3,
+  "nodes": [
+    {
+      "id": "title interactive",
+      "definition_id": "title-doc",
+      "parameters": {
+        "title": "Transfer Fields Between Meshes"
+      },
+      "position": {
+        "x": 549.4091603580862,
+        "y": -396.90099552370896
+      }
+    },
+    {
+      "id": "instructions interactive",
+      "definition_id": "paragraph-doc",
+      "parameters": {
+        "text": "Set **Source Mesh filename** to the file containing the fields to transfer and **Target Mesh filename** to the file that defines the output geometry and connectivity. Set **output_filename** to a new file path in a format that supports node and element fields, such as XDMF (.xdmf). Use paths relative to the FlowGraph workspace or absolute paths that the backend can access.\n\nBy default, each reader loads only the last time step from its input file."
+      },
+      "position": {
+        "x": 568.1649835080221,
+        "y": -296.47592607898764
+      }
+    },
+    {
+      "id": "title-doc interactive",
+      "definition_id": "title-doc",
+      "parameters": {
+        "title": "## Source mesh: contains the fields to transfer"
+      },
+      "position": {
+        "x": -113.27226846794801,
+        "y": -74.87054402952587
+      }
+    },
+    {
+      "id": "mesh1_input",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "Source Mesh filename"
+      },
+      "position": {
+        "x": 0,
+        "y": 25.772599684748837
+      }
+    },
+    {
+      "id": "title-doc-copy-interactive",
+      "definition_id": "title-doc",
+      "parameters": {
+        "title": "## Target mesh: fields are evaluated at nodes and cell centers"
+      },
+      "position": {
+        "x": -105.65257267451209,
+        "y": 176.81464139822197
+      }
+    },
+    {
+      "id": "mesh2_input",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "Target Mesh filename"
+      },
+      "position": {
+        "x": -15.972244230871652,
+        "y": 288.00446589106025
+      }
+    },
+    {
+      "id": "title-doc-copy-2-interactive",
+      "definition_id": "title-doc",
+      "parameters": {
+        "title": "## Output filename for the exported mesh"
+      },
+      "position": {
+        "x": -595.6042401842291,
+        "y": 485.3947993930036
+      }
+    },
+    {
+      "id": "output_input",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "output_filename"
+      },
+      "position": {
+        "x": -508.7044035559436,
+        "y": 597.2613295514601
+      }
+    },
+    {
+      "id": "mesh1_path",
+      "definition_id": "workspace-file",
+      "parameters": {
+        "file name": "email_10_11_26/TestMuscat/Kador1-tb_RawHT_2D_cf0_ep_cd.vtu"
+      },
+      "position": {
+        "x": 268.04197639091143,
+        "y": 0
+      }
+    },
+    {
+      "id": "mesh2_path",
+      "definition_id": "workspace-file",
+      "parameters": {
+        "file name": "email_10_11_26/TestMuscat/Kador1-tb_wp1preu_asis_dsc.msh"
+      },
+      "position": {
+        "x": 300,
+        "y": 230
+      }
+    },
+    {
+      "id": "output_path",
+      "definition_id": "workspace-file",
+      "parameters": {},
+      "position": {
+        "x": 317.2687821082777,
+        "y": 574.7097346675569
+      }
+    },
+    {
+      "id": "Source Mesh Details interactive",
+      "definition_id": "show-value",
+      "parameters": {},
+      "position": {
+        "x": 1432.9321064243272,
+        "y": -151.61319630938974
+      }
+    },
+    {
+      "id": "read_mesh1",
+      "definition_id": "load-muscat",
+      "parameters": {
+        "timestep_to_read": -1
+      },
+      "position": {
+        "x": 878.3440765952873,
+        "y": 5.154519936949768
+      }
+    },
+    {
+      "id": "Target Mesh Details Interactive",
+      "definition_id": "show-value",
+      "parameters": {},
+      "position": {
+        "x": 1442.6373772444583,
+        "y": 290.65332895493
+      }
+    },
+    {
+      "id": "read_mesh2",
+      "definition_id": "load-muscat",
+      "parameters": {
+        "timestep_to_read": -1
+      },
+      "position": {
+        "x": 878.3440765952873,
+        "y": 235.15451993694978
+      }
+    },
+    {
+      "id": "transfer-interactive",
+      "definition_id": "transfer-fields",
+      "parameters": {
+        "method": "Interp/Clamp",
+        "transferNodeData": true,
+        "transferElementData": true,
+        "transferNodeTags": false,
+        "transferElementTags": false
+      },
+      "position": {
+        "x": 1462.8735771149143,
+        "y": 116.23615949559816
+      }
+    },
+    {
+      "id": "write_output",
+      "definition_id": "write-muscat",
+      "parameters": {},
+      "position": {
+        "x": 2050.442603046136,
+        "y": 581.8857767387759
+      }
+    },
+    {
+      "id": "set-string",
+      "definition_id": "set-string",
+      "parameters": {
+        "value": "toto.xdmf"
+      },
+      "position": {
+        "x": -244.5161721641302,
+        "y": 568.2043691675635
+      }
+    },
+    {
+      "id": "paragraph interactive",
+      "definition_id": "paragraph-doc",
+      "parameters": {
+        "text": "← In **User Files**, right-click the generated file and choose **Download**. Keep any companion files alongside the mesh."
+      },
+      "position": {
+        "x": 2051.6604837848618,
+        "y": -340.8406878761667
+      }
+    },
+    {
+      "id": "Output Mesh Details",
+      "definition_id": "show-value",
+      "parameters": {},
+      "position": {
+        "x": 2047.5053453022724,
+        "y": -236.93439035405493
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "name": "Source Mesh filename",
+      "node_id": "mesh1_input",
+      "node_port": "value"
+    },
+    {
+      "name": "Target Mesh filename",
+      "node_id": "mesh2_input",
+      "node_port": "value"
+    },
+    {
+      "name": "output_filename",
+      "node_id": "output_input",
+      "node_port": "value"
+    }
+  ],
+  "outputs": [],
+  "edges": [
+    {
+      "source_node": "mesh2_input",
+      "source_port": "value",
+      "target_node": "mesh2_path",
+      "target_port": "file name"
+    },
+    {
+      "source_node": "mesh1_path",
+      "source_port": "path",
+      "target_node": "read_mesh1",
+      "target_port": "path"
+    },
+    {
+      "source_node": "mesh2_path",
+      "source_port": "path",
+      "target_node": "read_mesh2",
+      "target_port": "path"
+    },
+    {
+      "source_node": "read_mesh1",
+      "source_port": "mesh",
+      "target_node": "transfer-interactive",
+      "target_port": "source_data"
+    },
+    {
+      "source_node": "read_mesh2",
+      "source_port": "mesh",
+      "target_node": "transfer-interactive",
+      "target_port": "target"
+    },
+    {
+      "source_node": "transfer-interactive",
+      "source_port": "mesh_document",
+      "target_node": "write_output",
+      "target_port": "mesh"
+    },
+    {
+      "source_node": "output_path",
+      "source_port": "path",
+      "target_node": "write_output",
+      "target_port": "path"
+    },
+    {
+      "source_node": "output_input",
+      "source_port": "value",
+      "target_node": "set-string",
+      "target_port": "value"
+    },
+    {
+      "source_node": "set-string",
+      "source_port": "value",
+      "target_node": "output_path",
+      "target_port": "file name"
+    },
+    {
+      "source_node": "read_mesh1",
+      "source_port": "mesh",
+      "target_node": "Source Mesh Details interactive",
+      "target_port": "value"
+    },
+    {
+      "source_node": "read_mesh2",
+      "source_port": "mesh",
+      "target_node": "Target Mesh Details Interactive",
+      "target_port": "value"
+    },
+    {
+      "source_node": "transfer-interactive",
+      "source_port": "mesh_document",
+      "target_node": "Output Mesh Details",
+      "target_port": "value"
+    },
+    {
+      "source_node": "mesh1_input",
+      "source_port": "value",
+      "target_node": "mesh1_path",
+      "target_port": "file name"
+    }
+  ]
+}

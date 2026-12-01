@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "catalog_key": "transfer-fields-between-meshes/1.0.0",
+  "workflow_name": "Transfer Fields Between Meshes",
+  "author": "FlowGraph Workflows contributors",
+  "company": "",
+  "version": "1.0.0",
+  "description": "Transfer numeric node and element fields from a source mesh to a target mesh while preserving the target's geometry and connectivity. The workflow requires a FlowGraph backend with the Muscat mesh reader and writer and the Transfer Fields node.\n\n### Inputs\n\n- `Source Mesh filename`: Path to the mesh file containing the fields to transfer.\n- `Target Mesh filename`: Path to the mesh file that defines the output geometry and connectivity.\n- `output_filename`: Path to a new file, such as `mesh2-with-fields.xdmf`. Choose a path that differs from both input paths and has an existing parent directory.\n\nSupply your own mesh files. Use paths relative to the FlowGraph workspace or absolute paths that the backend can access. For time-dependent inputs, each reader loads the last time step (index `-1`). Both meshes should use the same coordinate system and units because the workflow does not align them. The transfer evaluates node fields at target nodes and element fields at target cell centers. It interpolates inside the source mesh and clamps outside it. Source tags are not transferred.\n\nUse the **Show Value** nodes to inspect the source, target, and output mesh summaries. The workflow writes the result to disk rather than exposing an output port. Choose a filename extension for a format that supports both node and element fields, such as XDMF. To download the result from **User Files**, right-click the generated file and choose **Download**. If the writer creates companion files, download them too and keep them alongside the exported mesh.",
+  "uploaded_at": "2026-12-01T04:13:31Z",
+  "json_filename": "transfer-fields-between-meshes.json",
+  "source": null
+}
