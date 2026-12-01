@@ -3,105 +3,14 @@
   "version": 3,
   "nodes": [
     {
-      "id": "load-plaid-dataset-1",
-      "definition_id": "load-plaid-dataset",
-      "parameters": {
-        "path": "/tmp/flowgraph-user-data/Tensile2Dstracted_cgns/"
-      },
-      "position": {
-        "x": 217.35296123502954,
-        "y": 224.7473452537883
-      }
-    },
-    {
-      "id": "extract-plaid-sample-2",
-      "definition_id": "extract-plaid-sample",
-      "parameters": {
-        "split": "train",
-        "sample_number": 0
-      },
-      "position": {
-        "x": 869.9887497260268,
-        "y": 296.33633353734746
-      }
-    },
-    {
-      "id": "extract-plaid-time-step-3",
-      "definition_id": "extract-plaid-time-step",
-      "parameters": {
-        "time": 0
-      },
-      "position": {
-        "x": 2099.1937711001774,
-        "y": 296.2535388139664
-      }
-    },
-    {
-      "id": "Show_Mesh",
-      "definition_id": "mesh-sink",
-      "parameters": {
-        "color_field": "sig22",
-        "show_representation": true,
-        "show_axis_grid": false
-      },
-      "position": {
-        "x": 936.6396451863434,
-        "y": 729.4608081441135
-      }
-    },
-    {
       "id": "title-doc-5-interactive",
       "definition_id": "title-doc",
       "parameters": {
         "title": "1) Select the database to read"
       },
       "position": {
-        "x": 221.8357409784632,
-        "y": 111.5335236439823
-      }
-    },
-    {
-      "id": "title-doc-6-interactive",
-      "definition_id": "title-doc",
-      "parameters": {
-        "title": "2) Select split and sample number"
-      },
-      "position": {
-        "x": 1112.025890394262,
-        "y": 209.21753012782452
-      }
-    },
-    {
-      "id": "title-doc-7",
-      "definition_id": "title-doc",
-      "parameters": {
-        "title": "3) Select the time step"
-      },
-      "position": {
-        "x": 1599.4778598521928,
-        "y": 208.44928302515544
-      }
-    },
-    {
-      "id": "title-doc-7-2",
-      "definition_id": "title-doc",
-      "parameters": {
-        "title": "4) Change visualization parameters"
-      },
-      "position": {
-        "x": 1142.4721279650505,
-        "y": 636.9182230300414
-      }
-    },
-    {
-      "id": "title-doc-5",
-      "definition_id": "title-doc",
-      "parameters": {
-        "title": "Inspect a plaid Dataset"
-      },
-      "position": {
-        "x": 1112.6059707351274,
-        "y": 113.11177315139365
+        "x": -250.01069852699538,
+        "y": 143.84078021452854
       }
     },
     {
@@ -111,41 +20,8 @@
         "text": "If your dataset does **not** use the CGNS backend you need to run a local Python Backend. \n\nwith uvx for pypi packages\n\n```\nuvx --with pyplaid flowgraph serve --workspace parent/directory/of/the/dataset\n```\n\nAnd connect this workflow using the \nMenu:\n Run -> Python Backend..."
       },
       "position": {
-        "x": 224.81718852417728,
-        "y": 494.4220203078263
-      }
-    },
-    {
-      "id": "workflow-input-11",
-      "definition_id": "workflow-input",
-      "parameters": {
-        "name": "Split"
-      },
-      "position": {
-        "x": 589.4394588363028,
-        "y": 445.5753791998561
-      }
-    },
-    {
-      "id": "workflow-input-12",
-      "definition_id": "workflow-input",
-      "parameters": {
-        "name": "Sample"
-      },
-      "position": {
-        "x": 587.3615612985,
-        "y": 546.3534097832963
-      }
-    },
-    {
-      "id": "Select_Time_Step_interactive",
-      "definition_id": "extract-vector-value",
-      "parameters": {
-        "index": 0
-      },
-      "position": {
-        "x": 1485.0132976293487,
-        "y": 304.2783466292596
+        "x": -254.5054733133863,
+        "y": 440.7355420819547
       }
     },
     {
@@ -155,25 +31,176 @@
         "name": "Plaid_Dataset_Path"
       },
       "position": {
-        "x": -19.04371684323354,
-        "y": 308.3723640586997
+        "x": -516.702328423318,
+        "y": 323.7130269503134
+      }
+    },
+    {
+      "id": "title-doc-6-interactive",
+      "definition_id": "title-doc",
+      "parameters": {
+        "title": "2) Select split and sample number"
+      },
+      "position": {
+        "x": 438.31659360793776,
+        "y": 142.2594331830575
+      }
+    },
+    {
+      "id": "Plaid info interactive",
+      "definition_id": "show-value",
+      "parameters": {},
+      "position": {
+        "x": 428.8441957665141,
+        "y": 516.8330553030784
+      }
+    },
+    {
+      "id": "Available Splits interactive",
+      "definition_id": "show-value",
+      "parameters": {},
+      "position": {
+        "x": 426.6639573047004,
+        "y": 765.8858359022762
+      }
+    },
+    {
+      "id": "workflow-input-11-interactive",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "Split"
+      },
+      "position": {
+        "x": 127.72681735070884,
+        "y": 376.04072794587523
+      }
+    },
+    {
+      "id": "workflow-input-12-interactive",
+      "definition_id": "workflow-input",
+      "parameters": {
+        "name": "Sample"
+      },
+      "position": {
+        "x": 125.30829806614,
+        "y": 491.985309256773
+      }
+    },
+    {
+      "id": "load-plaid-dataset-1",
+      "definition_id": "load-plaid-dataset",
+      "parameters": {
+        "path": "/tmp/flowgraph-user-data/Tensile2Dstracted_cgns/"
+      },
+      "position": {
+        "x": -250.1170547372197,
+        "y": 261.7344240043043
+      }
+    },
+    {
+      "id": "extract-plaid-sample-2",
+      "definition_id": "extract-plaid-sample",
+      "parameters": {
+        "split": "train",
+        "sample_number": 3
+      },
+      "position": {
+        "x": 436.94422999442804,
+        "y": 260.70768916731356
+      }
+    },
+    {
+      "id": "extract-plaid-time-step-3",
+      "definition_id": "extract-plaid-time-step",
+      "parameters": {
+        "time": 0
+      },
+      "position": {
+        "x": 1072.040047003408,
+        "y": 698.7756287174725
+      }
+    },
+    {
+      "id": "title-doc interactive",
+      "definition_id": "title-doc",
+      "parameters": {
+        "title": "4) Change visualization parameters"
+      },
+      "position": {
+        "x": 822.4628652356646,
+        "y": 956.107606279324
+      }
+    },
+    {
+      "id": "Show_Mesh interactive",
+      "definition_id": "mesh-sink",
+      "parameters": {
+        "color_field": "[\"cell_fields\",\"flowgraph_element_id\"]",
+        "show_representation": true,
+        "show_axis_grid": false
+      },
+      "position": {
+        "x": 827.3061784878694,
+        "y": 1091.4927736222057
+      }
+    },
+    {
+      "id": "title-doc-5",
+      "definition_id": "title-doc",
+      "parameters": {
+        "title": "Inspect a plaid Dataset"
+      },
+      "position": {
+        "x": 648.3297671576681,
+        "y": 46.96790441901378
+      }
+    },
+    {
+      "id": "title-doc-7-interactive",
+      "definition_id": "title-doc",
+      "parameters": {
+        "title": "3) Select the time step"
+      },
+      "position": {
+        "x": 1069.3329157143273,
+        "y": 138.6469482957569
+      }
+    },
+    {
+      "id": "Available time steps interactive",
+      "definition_id": "show-value",
+      "parameters": {},
+      "position": {
+        "x": 1067.649316328607,
+        "y": 264.42683596763226
+      }
+    },
+    {
+      "id": "Select_Time_Step_interactive",
+      "definition_id": "extract-vector-value",
+      "parameters": {
+        "index": 0
+      },
+      "position": {
+        "x": 1062.1663959410002,
+        "y": 438.12435193715726
       }
     }
   ],
   "inputs": [
     {
+      "name": "Plaid_Dataset_Path",
+      "node_id": "workflow-input-14",
+      "node_port": "value"
+    },
+    {
       "name": "Split",
-      "node_id": "workflow-input-11",
+      "node_id": "workflow-input-11-interactive",
       "node_port": "value"
     },
     {
       "name": "Sample",
-      "node_id": "workflow-input-12",
-      "node_port": "value"
-    },
-    {
-      "name": "Plaid_Dataset_Path",
-      "node_id": "workflow-input-14",
+      "node_id": "workflow-input-12-interactive",
       "node_port": "value"
     }
   ],
@@ -200,17 +227,17 @@
     {
       "source_node": "extract-plaid-time-step-3",
       "source_port": "mesh",
-      "target_node": "Show_Mesh",
+      "target_node": "Show_Mesh interactive",
       "target_port": "mesh"
     },
     {
-      "source_node": "workflow-input-11",
+      "source_node": "workflow-input-11-interactive",
       "source_port": "value",
       "target_node": "extract-plaid-sample-2",
       "target_port": "split"
     },
     {
-      "source_node": "workflow-input-12",
+      "source_node": "workflow-input-12-interactive",
       "source_port": "value",
       "target_node": "extract-plaid-sample-2",
       "target_port": "sample_number"
@@ -232,20 +259,24 @@
       "source_port": "value",
       "target_node": "load-plaid-dataset-1",
       "target_port": "path"
+    },
+    {
+      "source_node": "load-plaid-dataset-1",
+      "source_port": "splits",
+      "target_node": "Available Splits interactive",
+      "target_port": "value"
+    },
+    {
+      "source_node": "load-plaid-dataset-1",
+      "source_port": "infos",
+      "target_node": "Plaid info interactive",
+      "target_port": "value"
+    },
+    {
+      "source_node": "extract-plaid-sample-2",
+      "source_port": "timesteps",
+      "target_node": "Available time steps interactive",
+      "target_port": "value"
     }
-  ],
-  "guided_input_order": [
-    {
-      "document": "title-doc-5-interactive"
-    },
-    {
-      "document": "paragraph-doc-10-interactive"
-    },
-    "Plaid_Dataset_Path",
-    {
-      "document": "title-doc-6-interactive"
-    },
-    "Split",
-    "Sample"
   ]
 }
